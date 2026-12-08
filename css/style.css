@@ -1,0 +1,223 @@
+/* ===== Colors ===== */
+:root {
+    --dark-green: #12301c;
+    --green: #2f7d3a;
+    --light-green: #8bc34a;
+    --yellow: #ffd54f;
+    --cream: #fff8e1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--cream);
+    text-align: center;
+    min-height: 100vh;
+    /* jungle-like background made from gradients */
+    background:
+        radial-gradient(circle at 10% 20%, rgba(139, 195, 74, 0.25), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 213, 79, 0.15), transparent 40%),
+        linear-gradient(160deg, #1b4d2b, var(--dark-green));
+}
+
+html {
+    background-color: var(--dark-green); /* no white gaps when scrolling */
+}
+
+/* ===== Header ===== */
+.header {
+    padding: 50px 20px 30px;
+}
+
+.header h1 {
+    font-family: 'Bungee', cursive;
+    font-size: 4rem;
+    letter-spacing: 2px;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.accent {
+    color: var(--yellow);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* ===== Music controls (flexbox) ===== */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.music-btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--yellow);
+    color: var(--dark-green);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.music-btn:hover {
+    transform: scale(1.07);
+    background-color: var(--light-green);
+}
+
+.volume-label {
+    font-weight: 700;
+}
+
+#volume {
+    accent-color: var(--yellow);
+    cursor: pointer;
+}
+
+.now-playing {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--yellow);
+    min-height: 1.8em;
+}
+
+/* ===== Animals (grid) ===== */
+.animals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 0 25px;
+}
+
+.animal {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 15px 15px 20px;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.animal:hover {
+    transform: translateY(-8px);
+    border-color: var(--light-green);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.animal img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.animal h2 {
+    margin-top: 12px;
+    font-size: 1.5rem;
+}
+
+/* fun fact that appears when the mouse is over the card */
+.fact {
+    font-size: 0.95rem;
+    color: var(--yellow);
+    min-height: 3em;          /* keeps the space so the card doesn't jump */
+    margin-top: 6px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.fact.show {
+    opacity: 1;
+}
+
+/* the keyboard letter in the corner of each card */
+.key {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    border-radius: 50%;
+    background-color: var(--yellow);
+    color: var(--dark-green);
+    font-family: 'Bungee', cursive;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* class that JavaScript adds while the animal's sound is playing */
+.animal.playing {
+    border-color: var(--yellow);
+    box-shadow: 0 0 30px rgba(255, 213, 79, 0.7);
+}
+
+/* ===== Footer ===== */
+.footer {
+    margin-top: 60px;
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.3);
+    font-size: 0.95rem;
+}
+
+.footer p {
+    margin: 4px 0;
+}
+
+#counter {
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+/* ===== Responsive (media queries) ===== */
+@media (max-width: 1000px) {
+    .animals {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .animals {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header h1 {
+        font-size: 2.8rem;
+    }
+
+    .animal img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 450px) {
+    .animals {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 2.2rem;
+    }
+
+    .animal img {
+        height: 200px;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reem Jungle</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Background music (starts when the page loads) -->
+    <audio id="bg-music" src="sounds/jungle.mp3" loop></audio>
+
+    <!-- ===== Header ===== -->
+    <header class="header">
+        <h1>Reem's <span class="accent">Jungle</span></h1>
+        <p class="subtitle">Click an animal or press its key to hear it!</p>
+
+        <!-- music controls -->
+        <div class="controls">
+            <button id="music-btn" class="music-btn">&#9208; Pause music</button>
+            <label for="volume" class="volume-label">Volume</label>
+            <input type="range" id="volume" min="0" max="1" step="0.1" value="0.4">
+        </div>
+
+        <!-- shows which animal is playing now -->
+        <p id="now-playing" class="now-playing">Choose an animal...</p>
+    </header>
+
+    <!-- ===== Animals ===== -->
+    <main class="animals">
+
+        <div class="animal" data-key="l" data-sound="sounds/lion.mp3">
+            <img src="images/lion.jpg" alt="Lion">
+            <h2>Lion</h2>
+            <p class="fact"></p>
+            <span class="key">L</span>
+        </div>
+
+        <div class="animal" data-key="e" data-sound="sounds/elephant.mp3">
+            <img src="images/elephant.jpg" alt="Elephant">
+            <h2>Elephant</h2>
+            <p class="fact"></p>
+            <span class="key">E</span>
+        </div>
+
+        <div class="animal" data-key="m" data-sound="sounds/monkey.mp3">
+            <img src="images/monkey.jpg" alt="Monkey">
+            <h2>Monkey</h2>
+            <p class="fact"></p>
+            <span class="key">M</span>
+        </div>
+
+        <div class="animal" data-key="p" data-sound="sounds/parrot.mp3">
+            <img src="images/parrot.jpg" alt="Parrot">
+            <h2>Parrot</h2>
+            <p class="fact"></p>
+            <span class="key">P</span>
+        </div>
+
+        <div class="animal" data-key="t" data-sound="sounds/tiger.mp3">
+            <img src="images/tiger.jpg" alt="Tiger">
+            <h2>Tiger</h2>
+            <p class="fact"></p>
+            <span class="key">T</span>
+        </div>
+
+        <div class="animal" data-key="s" data-sound="sounds/snake.mp3">
+            <img src="images/snake.jpg" alt="Snake">
+            <h2>Snake</h2>
+            <p class="fact"></p>
+            <span class="key">S</span>
+        </div>
+
+        <div class="animal" data-key="f" data-sound="sounds/frog.mp3">
+            <img src="images/frog.jpg" alt="Frog">
+            <h2>Frog</h2>
+            <p class="fact"></p>
+            <span class="key">F</span>
+        </div>
+
+        <div class="animal" data-key="g" data-sound="sounds/gorilla.mp3">
+            <img src="images/gorilla.jpg" alt="Gorilla">
+            <h2>Gorilla</h2>
+            <p class="fact"></p>
+            <span class="key">G</span>
+        </div>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <p>Sounds played: <span id="counter">0</span></p>
+        <p>&copy; 2026 Reem Yaqub</p>
+    </footer>
+
+    <!-- External JavaScript (at the end, so all the HTML is loaded first) -->
+    <script src="js/script.js"></script>
+</body>
+</html>
